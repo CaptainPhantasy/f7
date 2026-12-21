@@ -60,12 +60,12 @@ const versionOutput = await runBundle(['--version']);
 assertIncludes(versionOutput, expectedVersion, '--version');
 
 const helpOutput = await runBundle(['--help']);
-assertIncludes(helpOutput, 'Usage: floyd', '--help');
+assertIncludes(helpOutput, 'Usage: f7', '--help');
 
 const exportHelpOutput = await runBundle(['export', '--help']);
-assertIncludes(exportHelpOutput, 'Usage: floyd export', 'export --help');
+assertIncludes(exportHelpOutput, 'Usage: f7 export', 'export --help');
 
 const webHelpOutput = await runBundle(['web', '--help']);
-assertIncludes(webHelpOutput, 'Usage: floyd web', 'web --help');
+assertIncludes(webHelpOutput, 'Usage: f7 web', 'web --help');
 
 console.log(`Bundle smoke passed: ${bundlePath}`);
