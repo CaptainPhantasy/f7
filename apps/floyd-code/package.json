@@ -85,10 +85,10 @@
   "devDependencies": {
     "@legacy-ai/acp-server": "workspace:^",
     "@legacy-ai/agent-core-v2": "workspace:^",
-    "@legacy-ai/kap-server": "workspace:^",
     "@legacy-ai/floyd-code-oauth": "workspace:^",
     "@legacy-ai/floyd-code-sdk": "workspace:^",
     "@legacy-ai/floyd-telemetry": "workspace:^",
+    "@legacy-ai/kap-server": "workspace:^",
     "@legacy-ai/migration-legacy": "workspace:^",
     "@legacy-ai/minidb": "workspace:^",
     "@legacy-ai/pi-tui": "workspace:^",
