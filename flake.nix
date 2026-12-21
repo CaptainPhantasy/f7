@@ -166,6 +166,9 @@
               pnpm
               (pkgs.pnpmConfigHook.override { inherit pnpm; })
               pkgs.makeWrapper
+            ] ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
+              pkgs.python3
+              pkgs.node-gyp
             ]
             # The SEA inject step (postject) invalidates the macOS code
             # signature on the copied Node executable; build.mjs then re-applies
@@ -185,6 +188,12 @@
             buildPhase = ''
               runHook preBuild
               export FLOYD_CODE_BUILD_TARGET=${nativeTarget}
+              ${lib.optionalString pkgs.stdenv.hostPlatform.isLinux ''
+                # The offline pnpm hook does not build native modules.
+                (cd packages/agent-core-v2/node_modules/node-pty && node-gyp rebuild --nodedir=${nodejs})
+                test -f packages/agent-core-v2/node_modules/node-pty/build/Release/pty.node
+              ''}
+
               ${lib.optionalString pkgs.stdenv.hostPlatform.isDarwin ''
                 # pkgs.darwin.sigtool's codesign supports `--sign -` (ad-hoc)
                 # but not the inspection mode (`-dv`) that 05-verify.mjs runs
@@ -209,7 +218,7 @@
               runHook preInstall
 
               install -Dm755 \
-                "apps/floyd-code/dist-native/bin/${nativeTarget}/floyd" \
+                "apps/floyd-code/dist-native/bin/${nativeTarget}/f7" \
                 "$out/bin/floyd"
 
               runHook postInstall
